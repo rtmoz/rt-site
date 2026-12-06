@@ -13,6 +13,38 @@ body{margin:0;background:#FFFFFF}
 a{color:#B5371A;text-decoration:none}a:hover{color:#8E2A12}
 </style>
 <style>img{max-width:100%} html{scroll-behavior:smooth}</style>
+<style>
+.gal{position:relative}
+.gal-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline:none}
+.gal-track::-webkit-scrollbar{display:none}
+.gal-track:focus-visible{box-shadow:0 0 0 3px #F5A623;border-radius:10px}
+.gal-slide{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start;margin:0;background:#22252E;border-radius:10px;overflow:hidden}
+.gal-open{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.gal-open img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .3s}
+.gal-open:hover img{transform:scale(1.03)}
+.gal-slide figcaption{padding:10px 14px 12px;font-size:14px;line-height:1.4;color:#D9DBE1}
+.gal-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px}
+.gal-arrow{width:44px;height:44px;border-radius:50%;border:1px solid #4A4E5A;background:#2C2F38;color:#F3F1EC;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.gal-arrow:hover{background:#C93A17;border-color:#C93A17}
+.gal-arrow:disabled{opacity:.35;cursor:default;background:#2C2F38;border-color:#4A4E5A}
+.gal-dots{display:flex;gap:8px}
+.gal-dots span{width:8px;height:8px;border-radius:50%;background:#4A4E5A;transition:all .2s}
+.gal-dots span.on{background:#F5A623;width:22px;border-radius:4px}
+.gal-count{font-size:14px;color:#D9DBE1;min-width:52px;text-align:center}
+@media (max-width:900px){.gal-slide{flex-basis:calc((100% - 16px)/2)}}
+@media (max-width:600px){.gal-slide{flex-basis:86%}.gal-dots{display:none}}
+.gal-box{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh}
+.gal-box::backdrop{background:rgba(10,11,14,.92)}
+.gal-box[open]{display:flex;align-items:center;justify-content:center}
+.gal-box figure{margin:0;max-width:min(1100px,88vw);text-align:center}
+.gal-box img{max-width:100%;max-height:78vh;border-radius:8px;display:block;margin:0 auto}
+.gal-box figcaption{color:#F3F1EC;font-family:Inter,system-ui,sans-serif;font-size:16px;margin-top:12px}
+.gal-box-close,.gal-box-arrow{position:fixed;background:rgba(44,47,56,.9);color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:30px;line-height:1;cursor:pointer}
+.gal-box-close{top:16px;right:16px}
+.gal-box-prev{left:16px;top:50%;transform:translateY(-50%)}
+.gal-box-next{right:16px;top:50%;transform:translateY(-50%)}
+.gal-box-close:hover,.gal-box-arrow:hover{background:#C93A17}
+</style>
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1C1E25; background: #FFFFFF; min-height: 100vh">
@@ -111,20 +143,34 @@ a{color:#B5371A;text-decoration:none}a:hover{color:#8E2A12}
 <div style="background: #2C2F38; border-radius: 10px; padding: 18px"><dt style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #F5A623; font-weight: 700">Equipa</dt><dd style="margin: 6px 0 0; font-weight: 600">Eng.º residente, 2 fiscais seniores, especialista ambiental e social</dd></div>
 </dl>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">
-<figure style="margin: 0; background: #22252E; border-radius: 10px; overflow: hidden"><img src="images/obra-m01.jpg" alt="Rega da plataforma antes da compactação" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption style="padding: 10px 14px 12px; font-size: 14px; line-height: 1.4; color: #D9DBE1">Rega da plataforma antes da compactação</figcaption></figure>
-<figure style="margin: 0; background: #22252E; border-radius: 10px; overflow: hidden"><img src="images/obra-m02.jpg" alt="Compactação da camada com cilindro" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption style="padding: 10px 14px 12px; font-size: 14px; line-height: 1.4; color: #D9DBE1">Compactação da camada com cilindro</figcaption></figure>
-<figure style="margin: 0; background: #22252E; border-radius: 10px; overflow: hidden"><img src="images/obra-m03.jpg" alt="Acompanhamento da compactação em obra" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption style="padding: 10px 14px 12px; font-size: 14px; line-height: 1.4; color: #D9DBE1">Acompanhamento da compactação em obra</figcaption></figure>
-<figure style="margin: 0; background: #22252E; border-radius: 10px; overflow: hidden"><img src="images/obra-m04.jpg" alt="Sinalização temporária e desvio de tráfego" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption style="padding: 10px 14px 12px; font-size: 14px; line-height: 1.4; color: #D9DBE1">Sinalização temporária e desvio de tráfego</figcaption></figure>
-<figure style="margin: 0; background: #22252E; border-radius: 10px; overflow: hidden"><img src="images/obra-m05.jpg" alt="Aqueduto: armadura da laje" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption style="padding: 10px 14px 12px; font-size: 14px; line-height: 1.4; color: #D9DBE1">Aqueduto: armadura da laje</figcaption></figure>
-<figure style="margin: 0; background: #22252E; border-radius: 10px; overflow: hidden"><img src="images/obra-m06.jpg" alt="Verificação da armadura antes da betonagem" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption style="padding: 10px 14px 12px; font-size: 14px; line-height: 1.4; color: #D9DBE1">Verificação da armadura antes da betonagem</figcaption></figure>
-<figure style="margin: 0; background: #22252E; border-radius: 10px; overflow: hidden"><img src="images/obra-m07.jpg" alt="Passagem: malha de aço sobre enrocamento" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption style="padding: 10px 14px 12px; font-size: 14px; line-height: 1.4; color: #D9DBE1">Passagem: malha de aço sobre enrocamento</figcaption></figure>
-<figure style="margin: 0; background: #22252E; border-radius: 10px; overflow: hidden"><img src="images/obra-m08.jpg" alt="Betonagem com autobetoneira" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption style="padding: 10px 14px 12px; font-size: 14px; line-height: 1.4; color: #D9DBE1">Betonagem com autobetoneira</figcaption></figure>
-<figure style="margin: 0; background: #22252E; border-radius: 10px; overflow: hidden"><img src="images/obra-m09.jpg" alt="Colocação da armadura da passagem" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption style="padding: 10px 14px 12px; font-size: 14px; line-height: 1.4; color: #D9DBE1">Colocação da armadura da passagem</figcaption></figure>
-<figure style="margin: 0; background: #22252E; border-radius: 10px; overflow: hidden"><img src="images/obra-m10.jpg" alt="Enrocamento da passagem" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption style="padding: 10px 14px 12px; font-size: 14px; line-height: 1.4; color: #D9DBE1">Enrocamento da passagem</figcaption></figure>
-<figure style="margin: 0; background: #22252E; border-radius: 10px; overflow: hidden"><img src="images/obra-m11.jpg" alt="Aqueduto em fase de acabamento" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption style="padding: 10px 14px 12px; font-size: 14px; line-height: 1.4; color: #D9DBE1">Aqueduto em fase de acabamento</figcaption></figure>
-<figure style="margin: 0; background: #22252E; border-radius: 10px; overflow: hidden"><img src="images/obra-m12.jpg" alt="Regularização da plataforma e valetas" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><figcaption style="padding: 10px 14px 12px; font-size: 14px; line-height: 1.4; color: #D9DBE1">Regularização da plataforma e valetas</figcaption></figure>
+<div class="gal" aria-roledescription="carrossel" aria-label="Fotografias da obra de Manica">
+<div class="gal-track" id="gal-track" tabindex="0">
+<figure class="gal-slide" data-i="0"><button type="button" class="gal-open" aria-label="Ampliar: Rega da plataforma antes da compactação"><img src="images/obra-m01.jpg" alt="Rega da plataforma antes da compactação" loading="lazy" decoding="async"></button><figcaption>Rega da plataforma antes da compactação</figcaption></figure>
+<figure class="gal-slide" data-i="1"><button type="button" class="gal-open" aria-label="Ampliar: Compactação da camada com cilindro"><img src="images/obra-m02.jpg" alt="Compactação da camada com cilindro" loading="lazy" decoding="async"></button><figcaption>Compactação da camada com cilindro</figcaption></figure>
+<figure class="gal-slide" data-i="2"><button type="button" class="gal-open" aria-label="Ampliar: Acompanhamento da compactação em obra"><img src="images/obra-m03.jpg" alt="Acompanhamento da compactação em obra" loading="lazy" decoding="async"></button><figcaption>Acompanhamento da compactação em obra</figcaption></figure>
+<figure class="gal-slide" data-i="3"><button type="button" class="gal-open" aria-label="Ampliar: Sinalização temporária e desvio de tráfego"><img src="images/obra-m04.jpg" alt="Sinalização temporária e desvio de tráfego" loading="lazy" decoding="async"></button><figcaption>Sinalização temporária e desvio de tráfego</figcaption></figure>
+<figure class="gal-slide" data-i="4"><button type="button" class="gal-open" aria-label="Ampliar: Aqueduto: armadura da laje"><img src="images/obra-m05.jpg" alt="Aqueduto: armadura da laje" loading="lazy" decoding="async"></button><figcaption>Aqueduto: armadura da laje</figcaption></figure>
+<figure class="gal-slide" data-i="5"><button type="button" class="gal-open" aria-label="Ampliar: Verificação da armadura antes da betonagem"><img src="images/obra-m06.jpg" alt="Verificação da armadura antes da betonagem" loading="lazy" decoding="async"></button><figcaption>Verificação da armadura antes da betonagem</figcaption></figure>
+<figure class="gal-slide" data-i="6"><button type="button" class="gal-open" aria-label="Ampliar: Passagem: malha de aço sobre enrocamento"><img src="images/obra-m07.jpg" alt="Passagem: malha de aço sobre enrocamento" loading="lazy" decoding="async"></button><figcaption>Passagem: malha de aço sobre enrocamento</figcaption></figure>
+<figure class="gal-slide" data-i="7"><button type="button" class="gal-open" aria-label="Ampliar: Betonagem com autobetoneira"><img src="images/obra-m08.jpg" alt="Betonagem com autobetoneira" loading="lazy" decoding="async"></button><figcaption>Betonagem com autobetoneira</figcaption></figure>
+<figure class="gal-slide" data-i="8"><button type="button" class="gal-open" aria-label="Ampliar: Colocação da armadura da passagem"><img src="images/obra-m09.jpg" alt="Colocação da armadura da passagem" loading="lazy" decoding="async"></button><figcaption>Colocação da armadura da passagem</figcaption></figure>
+<figure class="gal-slide" data-i="9"><button type="button" class="gal-open" aria-label="Ampliar: Enrocamento da passagem"><img src="images/obra-m10.jpg" alt="Enrocamento da passagem" loading="lazy" decoding="async"></button><figcaption>Enrocamento da passagem</figcaption></figure>
+<figure class="gal-slide" data-i="10"><button type="button" class="gal-open" aria-label="Ampliar: Aqueduto em fase de acabamento"><img src="images/obra-m11.jpg" alt="Aqueduto em fase de acabamento" loading="lazy" decoding="async"></button><figcaption>Aqueduto em fase de acabamento</figcaption></figure>
+<figure class="gal-slide" data-i="11"><button type="button" class="gal-open" aria-label="Ampliar: Regularização da plataforma e valetas"><img src="images/obra-m12.jpg" alt="Regularização da plataforma e valetas" loading="lazy" decoding="async"></button><figcaption>Regularização da plataforma e valetas</figcaption></figure>
 </div>
+<div class="gal-nav">
+<button type="button" class="gal-arrow" id="gal-prev" aria-label="Fotografias anteriores"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<div class="gal-dots" id="gal-dots" aria-hidden="true"></div>
+<span class="gal-count" id="gal-count" aria-live="polite">1 / 12</span>
+<button type="button" class="gal-arrow" id="gal-next" aria-label="Fotografias seguintes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+</div>
+<dialog class="gal-box" id="gal-box" aria-label="Fotografia ampliada">
+<button type="button" class="gal-box-close" id="gal-close" aria-label="Fechar">&times;</button>
+<button type="button" class="gal-box-arrow gal-box-prev" id="gal-bprev" aria-label="Fotografia anterior">&lsaquo;</button>
+<figure><img id="gal-bimg" src="" alt=""><figcaption id="gal-bcap"></figcaption></figure>
+<button type="button" class="gal-box-arrow gal-box-next" id="gal-bnext" aria-label="Fotografia seguinte">&rsaquo;</button>
+</dialog>
 </div>
 </section>
 
@@ -142,5 +188,41 @@ a{color:#B5371A;text-decoration:none}a:hover{color:#8E2A12}
 </footer>
 </div>
 
+<script>
+(function(){
+  var track=document.getElementById('gal-track'); if(!track) return;
+  var slides=[].slice.call(track.querySelectorAll('.gal-slide')), n=slides.length;
+  var prev=document.getElementById('gal-prev'), next=document.getElementById('gal-next');
+  var dotsBox=document.getElementById('gal-dots'), count=document.getElementById('gal-count');
+  slides.forEach(function(){dotsBox.appendChild(document.createElement('span'))});
+  var dots=[].slice.call(dotsBox.children);
+  function step(){return slides[0].getBoundingClientRect().width+16}
+  function perView(){return Math.max(1,Math.round(track.clientWidth/step()))}
+  function current(){return Math.round(track.scrollLeft/step())}
+  function update(){
+    var i=current(), pv=perView(), last=Math.min(n,i+pv);
+    count.textContent=(pv>1?(i+1)+'–'+last:(i+1))+' / '+n;
+    dots.forEach(function(d,k){d.className=(k>=i&&k<i+pv)?'on':''});
+    prev.disabled=track.scrollLeft<=2;
+    next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-2;
+  }
+  prev.addEventListener('click',function(){track.scrollBy({left:-step()*perView(),behavior:'smooth'})});
+  next.addEventListener('click',function(){track.scrollBy({left:step()*perView(),behavior:'smooth'})});
+  track.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();next.click()}if(e.key==='ArrowLeft'){e.preventDefault();prev.click()}});
+  var t;track.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(update,60)});
+  window.addEventListener('resize',update); update();
+  var box=document.getElementById('gal-box'), bimg=document.getElementById('gal-bimg'), bcap=document.getElementById('gal-bcap'), at=0;
+  function show(i){at=(i+n)%n;var im=slides[at].querySelector('img');bimg.src=im.src;bimg.alt=im.alt;bcap.textContent=(at+1)+' / '+n+' · '+im.alt}
+  slides.forEach(function(s,i){s.querySelector('.gal-open').addEventListener('click',function(){show(i);if(box.showModal)box.showModal();else box.setAttribute('open','')})});
+  function close(){if(box.close)box.close();else box.removeAttribute('open')}
+  document.getElementById('gal-close').addEventListener('click',close);
+  document.getElementById('gal-bprev').addEventListener('click',function(){show(at-1)});
+  document.getElementById('gal-bnext').addEventListener('click',function(){show(at+1)});
+  box.addEventListener('click',function(e){if(e.target===box)close()});
+  box.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)});
+  var x0=null;box.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  box.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(at+(dx<0?1:-1));x0=null});
+})();
+</script>
 </body>
 </html>
