@@ -45,6 +45,16 @@ a{color:#B5371A;text-decoration:none}a:hover{color:#8E2A12}
 .gal-box-next{right:16px;top:50%;transform:translateY(-50%)}
 .gal-box-close:hover,.gal-box-arrow:hover{background:#C93A17}
 </style>
+<style>
+.rt-lang{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 14px;margin-left:6px;border:1px solid #4A4E5A;border-radius:999px;background:transparent;color:#F3F1EC;font:inherit;font-size:13px;font-weight:600;letter-spacing:.04em;cursor:pointer}
+.rt-lang:hover{border-color:#F5A623}
+.rt-lang:focus-visible{outline:3px solid #F5A623;outline-offset:2px}
+.rt-lang svg{color:#F5A623;flex:none}
+.rt-lang [data-l]{color:#9A9EAA}
+.rt-lang [data-l].on{color:#FFFFFF}
+.rt-lang-sep{color:#4A4E5A}
+</style>
+<script src="i18n.js" defer></script>
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1C1E25; background: #FFFFFF; min-height: 100vh">
@@ -57,6 +67,7 @@ a{color:#B5371A;text-decoration:none}a:hover{color:#8E2A12}
 <a href="engenharia.html" style="color: #F5A623; padding: 12px 14px; border-bottom: 2px solid #F5A623">Engenharia</a>
 <a href="#contactos" style="color: #F3F1EC; padding: 12px 14px">Contactos</a>
 <a href="#contactos" style="background: #C93A17; color: #FFFFFF; padding: 12px 18px; border-radius: 6px; font-weight: 600">Pedir proposta</a>
+<button type="button" class="rt-lang" aria-label="Mudar idioma / Change language" title="Mudar idioma / Change language"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><ellipse cx="12" cy="12" rx="4.2" ry="9.5"></ellipse><path d="M12 2.5v19"></path><path d="M2.5 12h19"></path><path d="M4.2 7h15.6"></path><path d="M4.2 17h15.6"></path></svg><span data-l="pt">PT</span><span class="rt-lang-sep" aria-hidden="true">|</span><span data-l="en">ENG</span></button>
 </nav>
 </header>
 
@@ -64,14 +75,14 @@ a{color:#B5371A;text-decoration:none}a:hover{color:#8E2A12}
 <div style="max-width: 1280px; margin: 0 auto; padding: 72px 5% 0; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end">
 <div style="flex: 1 1 460px; padding-bottom: 72px">
 <p style="margin: 0 0 14px; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #F5A623; font-weight: 700">Consultoria de obras públicas</p>
-<h1 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: clamp(38px, 5vw, 62px); line-height: 1.05">Engenharia ao serviço de infraestruturas <span style="color: #FF6A3D">duradouras</span></h1>
+<h1 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: clamp(38px, 5vw, 62px); line-height: 1.05">Projectamos, fiscalizamos e gerimos obras com <span style="color: #FF6A3D">rigor técnico</span></h1>
 <p style="margin: 20px 0 28px; font-size: 18px; line-height: 1.6; color: #E4E5EA; max-width: 560px">Estudos e projectos, arquitectura e urbanismo, fiscalização e gestão de contrato — com rigor técnico, acompanhamento próximo e informação clara para a tomada de decisão.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a href="#contactos" style="background: #C93A17; color: #FFFFFF; padding: 14px 22px; border-radius: 6px; font-weight: 600">Pedir proposta técnica</a>
 <a href="#servicos" style="border: 2px solid #F3F1EC; color: #F3F1EC; padding: 12px 20px; border-radius: 6px; font-weight: 600">Ver áreas de serviço</a>
 </div>
 </div>
-<img src="images/eng-hero.jpg" alt="Ilustração de cidade em construção com grua, ponte e reservatório" style="flex: 1 1 480px; min-width: 0; width: 100%; max-width: 620px; border-radius: 12px 12px 0 0; display: block">
+<img src="images/eng-hero-obra.jpg" alt="Engenheiros da R&amp;T com plantas da obra diante de um edifício em construção, com grua e escavadora" width="1672" height="941" fetchpriority="high" style="flex: 1 1 480px; min-width: 0; width: 100%; max-width: 620px; height: auto; border-radius: 12px 12px 0 0; display: block; object-fit: cover">
 </div>
 </section>
 
