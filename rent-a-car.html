@@ -14,6 +14,16 @@ a{color:#B5371A;text-decoration:none}a:hover{color:#8E2A12}
 input,select{font:inherit}
 </style>
 <style>img{max-width:100%} html{scroll-behavior:smooth}</style>
+<style>
+.rt-lang{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 14px;margin-left:6px;border:1px solid #4A4E5A;border-radius:999px;background:transparent;color:#F3F1EC;font:inherit;font-size:13px;font-weight:600;letter-spacing:.04em;cursor:pointer}
+.rt-lang:hover{border-color:#F5A623}
+.rt-lang:focus-visible{outline:3px solid #F5A623;outline-offset:2px}
+.rt-lang svg{color:#F5A623;flex:none}
+.rt-lang [data-l]{color:#9A9EAA}
+.rt-lang [data-l].on{color:#FFFFFF}
+.rt-lang-sep{color:#4A4E5A}
+</style>
+<script src="i18n.js" defer></script>
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1C1E25; background: #F6F3EE; min-height: 100vh">
@@ -26,6 +36,7 @@ input,select{font:inherit}
 <a href="engenharia.html" style="color: #F3F1EC; padding: 12px 14px">Engenharia</a>
 <a href="#contactos" style="color: #F3F1EC; padding: 12px 14px">Contactos</a>
 <a href="#reservar" style="background: #C93A17; color: #FFFFFF; padding: 12px 18px; border-radius: 6px; font-weight: 600">Reservar viatura</a>
+<button type="button" class="rt-lang" aria-label="Mudar idioma / Change language" title="Mudar idioma / Change language"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><ellipse cx="12" cy="12" rx="4.2" ry="9.5"></ellipse><path d="M12 2.5v19"></path><path d="M2.5 12h19"></path><path d="M4.2 7h15.6"></path><path d="M4.2 17h15.6"></path></svg><span data-l="pt">PT</span><span class="rt-lang-sep" aria-hidden="true">|</span><span data-l="en">ENG</span></button>
 </nav>
 </header>
 
@@ -360,6 +371,7 @@ input,select{font:inherit}
 <style>.flt{font:inherit;font-size:14px;font-weight:600;padding:10px 16px;min-height:44px;border-radius:999px;cursor:pointer;background:#FFFFFF;color:#1C1E25;border:1px solid #CFC8BC}.flt[aria-pressed="true"]{background:#1C1E25;color:#FFFFFF;border-color:#1C1E25}</style>
 <script>
 (function(){
+  var rtT=function(x){return window.rtT?window.rtT(x):x};
   // >>> COLE AQUI o endereço do seu formulário Formspree (ex.: https://formspree.io/f/abcdwxyz)
   var FORM_ENDPOINT = 'https://formspree.io/f/SEU_CODIGO';
   var flts=document.querySelectorAll('.flt'), cards=document.querySelectorAll('article[data-cat]');
@@ -375,22 +387,22 @@ input,select{font:inherit}
     e.preventDefault(); ok.hidden=true;
     var ini=v('f-ini'), fim=v('f-fim'), dias=0, msg='';
     if(ini&&fim) dias=Math.round((new Date(fim)-new Date(ini))/86400000);
-    if(!ini||!fim) msg='Indique as datas de levantamento e de devolução.';
-    else if(dias<2) msg='O período mínimo de aluguer é de 2 dias. Escolha uma data de devolução pelo menos 2 dias depois do levantamento.';
-    else if(!v('f-nome')) msg='Indique o seu nome.';
-    else if(v('f-resp')==='Email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('f-email'))) msg='Indique um email válido para receber a resposta.';
-    else if(v('f-resp')==='WhatsApp'&&v('f-tel').replace(/\D/g,'').length<9) msg='Indique um número de WhatsApp válido para receber a resposta.';
+    if(!ini||!fim) msg=rtT('Indique as datas de levantamento e de devolução.');
+    else if(dias<2) msg=rtT('O período mínimo de aluguer é de 2 dias. Escolha uma data de devolução pelo menos 2 dias depois do levantamento.');
+    else if(!v('f-nome')) msg=rtT('Indique o seu nome.');
+    else if(v('f-resp')==='Email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('f-email'))) msg=rtT('Indique um email válido para receber a resposta.');
+    else if(v('f-resp')==='WhatsApp'&&v('f-tel').replace(/\D/g,'').length<9) msg=rtT('Indique um número de WhatsApp válido para receber a resposta.');
     if(msg){erro.textContent=msg;erro.hidden=false;return}
     erro.hidden=true; document.getElementById('f-dias').value=dias;
-    var btn=document.getElementById('f-btn'); btn.disabled=true; btn.textContent='A enviar...';
+    var btn=document.getElementById('f-btn'); btn.disabled=true; btn.textContent=rtT('A enviar...');
     fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
     .then(function(r){if(!r.ok)throw 0;
-      document.getElementById('f-ok-t').textContent='Obrigado, '+v('f-nome')+'. O seu pedido foi enviado para a R&T.';
-      document.getElementById('f-ok-r').textContent=v('f-viatura')+' · '+dias+' dias · '+fmt(ini)+' a '+fmt(fim)+' · '+v('f-local')+' · '+v('f-cond');
-      var resp=v('f-resp'); document.getElementById('f-ok-c').textContent='A nossa equipa confirma a disponibilidade e envia o preço por '+resp+' para '+(resp==='Email'?v('f-email'):v('f-tel'))+'.';
+      document.getElementById('f-ok-t').textContent=rtT('Obrigado, ')+v('f-nome')+rtT('. O seu pedido foi enviado para a R&T.');
+      document.getElementById('f-ok-r').textContent=v('f-viatura')+' · '+dias+rtT(' dias · ')+fmt(ini)+rtT(' a ')+fmt(fim)+' · '+v('f-local')+' · '+v('f-cond');
+      var resp=v('f-resp'); document.getElementById('f-ok-c').textContent=rtT('A nossa equipa confirma a disponibilidade e envia o preço por ')+resp+rtT(' para ')+(resp==='Email'?v('f-email'):v('f-tel'))+'.';
       ok.hidden=false; f.reset();
-    }).catch(function(){erro.textContent='Não foi possível enviar agora. Tente de novo ou contacte +258 86 632 7026.';erro.hidden=false})
-    .finally(function(){btn.disabled=false;btn.textContent='Enviar pedido de reserva'});
+    }).catch(function(){erro.textContent=rtT('Não foi possível enviar agora. Tente de novo ou contacte +258 86 632 7026.');erro.hidden=false})
+    .finally(function(){btn.disabled=false;btn.textContent=rtT('Enviar pedido de reserva')});
   });
 })();
 </script>
