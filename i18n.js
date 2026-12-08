@@ -44,6 +44,7 @@
 
     /* Rent a Car */
     'Frota de viaturas ao pôr do sol': 'Vehicle fleet at sunset',
+    'Viaturas Toyota Prado, Land Cruiser, Nissan X-Trail e Toyota Noah alinhadas junto ao mar': 'Toyota Prado, Land Cruiser, Nissan X-Trail and Toyota Noah vehicles lined up by the sea',
     'Rent a Car R&T: viaje com conforto e segurança em Moçambique. Toyota Prado, Land Cruiser, Nissan X-Trail e Toyota Noah. Seguro incluído, viaturas modernas, suporte 24/7, em todo Moçambique. Reserve já o seu carro!': 'R&T Rent a Car: travel in comfort and safety in Mozambique. Toyota Prado, Land Cruiser, Nissan X-Trail and Toyota Noah. Insurance included, modern vehicles, 24/7 support, all over Mozambique. Book your car now!',
     'Rent a Car · Transporte · Gestão de frota': 'Rent a Car · Transport · Fleet management',
     'Soluções integradas de mobilidade e aluguer de viaturas em Moçambique.': 'Integrated mobility and vehicle rental solutions in Mozambique.',
