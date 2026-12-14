@@ -1,0 +1,52 @@
+/* R&T — ajustes para telemóvel e menu móvel.
+   O estilo principal está escrito em cada página; aqui ficam só as regras
+   para ecrãs estreitos (até 760 px) e o menu com o botão ☰. */
+.m-bar{display:none}
+.m-burger{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #4A4E5A;border-radius:10px;background:transparent;color:#F3F1EC;cursor:pointer}
+.m-burger:focus-visible{outline:3px solid #F5A623;outline-offset:2px}
+.m-burger .ic-close{display:none}
+.site-header.open .m-burger .ic-open{display:none}
+.site-header.open .m-burger .ic-close{display:block}
+
+@media (max-width:760px){
+  /* Cabeçalho: logótipo à esquerda; idioma e menu à direita */
+  .site-header{position:sticky;top:0;z-index:50;padding:10px 5%!important;gap:8px!important}
+  .site-header>a img{height:40px!important}
+  .m-bar{display:flex;align-items:center;gap:8px;margin-left:auto}
+  .m-bar .rt-lang{min-height:44px;padding:6px 10px;margin:0}
+  #site-nav{display:none!important;order:3;flex-basis:100%;flex-direction:column;align-items:stretch!important;gap:2px!important;padding:6px 0 14px;border-top:1px solid #2C2F38}
+  .site-header.open #site-nav{display:flex!important}
+  #site-nav>a{padding:13px 4px!important;font-size:17px!important;border-bottom:0!important}
+  #site-nav>a[style*="background: #C93A17"]{text-align:center;margin-top:8px;padding:14px!important}
+  #site-nav>.rt-lang{display:none!important}
+
+  /* Espaçamento das secções */
+  [style*="padding: 80px 5%"],[style*="padding: 72px 5%"],[style*="padding: 64px 5%"]{padding-top:48px!important;padding-bottom:48px!important}
+  [style*="padding: 72px 5% 24px"]{padding-bottom:16px!important}
+  [style*="padding: 80px 5% 64px"]{padding-bottom:40px!important}
+  [style*="padding: 8px 5% 72px"],[style*="padding: 8px 5% 64px"]{padding-bottom:48px!important}
+  [style*="padding: 88px 5% 120px"]{padding-top:44px!important;padding-bottom:96px!important}
+  [style*="padding: 96px 5% 104px"]{padding-top:52px!important;padding-bottom:56px!important}
+  [style*="padding: 56px 5% 32px"]{padding-top:36px!important;padding-bottom:20px!important}
+  [style*="padding: 56px 5% 40px"],[style*="padding: 56px 5%"]{padding-top:40px!important;padding-bottom:40px!important}
+
+  /* Títulos mais compactos */
+  h2[style*="font-size: 40px"],h2[style*="font-size: 44px"]{font-size:30px!important;line-height:1.15!important}
+  h2[style*="font-size: 36px"],h2[style*="font-size: 34px"]{font-size:27px!important;line-height:1.2!important}
+  h3[style*="font-size: 28px"]{font-size:22px!important}
+  [style*="font-size: 40px; font-weight: 800; color: #B5371A"]{font-size:30px!important}
+  [style*="margin: 0 0 36px"],[style*="margin: 0 0 32px"]{margin-bottom:24px!important}
+
+  /* Blocos da página inicial */
+  [style*="min-height: 520px"]{min-height:400px!important}
+  a[style*="min-height: 520px"] [style*="padding: 40px"]{padding:24px!important}
+
+  /* Formulários: letra de 16 px evita o zoom automático no iPhone */
+  input,select,textarea{font-size:16px!important}
+  #reservar>div{padding:20px!important}
+
+  /* Listas longas passam a deslizar para o lado */
+  .m-scroll{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .m-scroll::-webkit-scrollbar{display:none}
+  .m-scroll>*{flex:0 0 82%;scroll-snap-align:start}
+}
