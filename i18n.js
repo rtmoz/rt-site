@@ -19,10 +19,7 @@
     'Reservar viatura': 'Book a vehicle',
     'Pedir proposta': 'Request a proposal',
     'Rigor técnico. Acompanhamento próximo. Informação clara.': 'Technical rigour. Close follow-up. Clear information.',
-    'Dimas da Cruz Zunguza — Administrador': 'Dimas da Cruz Zunguza — Administrator',
     'Moradas': 'Addresses',
-    'Email geral': 'General email',
-    'Email do administrador:': 'Administrator email:',
     'Escritório: Rua Alberto Cassimo, Casa n.º 60, esq. Rua Willy Waddington, Bairro da Coop, Maputo': 'Office: Rua Alberto Cassimo, House no. 60, corner of Rua Willy Waddington, Bairro da Coop, Maputo',
     'Sede (alvará): Av. 24 de Julho, n.º 164, R/C, Bairro Central, Maputo': 'Registered office: Av. 24 de Julho, no. 164, ground floor, Bairro Central, Maputo',
 
@@ -122,7 +119,7 @@
     '[Título da actividade]': '[Activity title]',
     '[Descrição: cliente, local, data e viaturas utilizadas]': '[Description: client, location, date and vehicles used]',
     'Precisa de uma viatura?': 'Need a vehicle?',
-    'Fale com Dimas da Cruz Zunguza, Administrador — +258 86 632 7026. Rua Alberto Cassimo, Casa n.º 60, esq. Rua Willy Waddington, Bairro da Coop, Maputo.': 'Talk to Dimas da Cruz Zunguza, Administrator — +258 86 632 7026. Rua Alberto Cassimo, House no. 60, corner of Rua Willy Waddington, Bairro da Coop, Maputo.',
+    'Fale connosco pelo +258 86 632 7026 ou por geral@rtmoz.com. Rua Alberto Cassimo, Casa n.º 60, esq. Rua Willy Waddington, Bairro da Coop, Maputo.': 'Contact us on +258 86 632 7026 or at geral@rtmoz.com. Rua Alberto Cassimo, House no. 60, corner of Rua Willy Waddington, Bairro da Coop, Maputo.',
 
     /* Mensagens do formulário de reserva */
     'Indique as datas de levantamento e de devolução.': 'Please enter the pick-up and return dates.',
@@ -220,7 +217,7 @@
     'Fotografia anterior': 'Previous photo',
     'Fotografia seguinte': 'Next photo',
     'Tem uma obra para acompanhar?': 'Have a project that needs supervision?',
-    'Dimas da Cruz Zunguza, Administrador — +258 86 632 7026. Sede: Av. 24 de Julho, n.º 164, R/C, Bairro Central, Maputo.': 'Dimas da Cruz Zunguza, Administrator — +258 86 632 7026. Registered office: Av. 24 de Julho, no. 164, ground floor, Bairro Central, Maputo.',
+    'Fale connosco pelo +258 86 632 7026 ou por geral@rtmoz.com. Sede: Av. 24 de Julho, n.º 164, R/C, Bairro Central, Maputo.': 'Contact us on +258 86 632 7026 or at geral@rtmoz.com. Registered office: Av. 24 de Julho, no. 164, ground floor, Bairro Central, Maputo.',
     'Menu principal': 'Main menu',
     'Mudar idioma / Change language': 'Change language / Mudar idioma'
   };
