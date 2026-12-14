@@ -23,14 +23,16 @@ input,select{font:inherit}
 .rt-lang [data-l].on{color:#FFFFFF}
 .rt-lang-sep{color:#4A4E5A}
 </style>
+<link rel="stylesheet" href="site.css">
 <script src="i18n.js" defer></script>
+<script src="site.js" defer></script>
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1C1E25; background: #F6F3EE; min-height: 100vh">
 
-<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 5%; background: #16181E">
+<header class="site-header" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 5%; background: #16181E">
 <a href="index.html" style="display: flex; align-items: center"><img src="images/logo.jpg" alt="R&amp;T Transportation &amp; Engineering" style="height: 52px; width: auto; border-radius: 4px"></a>
-<nav style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 15px; font-weight: 500">
+<nav id="site-nav" aria-label="Menu principal" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 15px; font-weight: 500">
 <a href="index.html" style="color: #F3F1EC; padding: 12px 14px">Início</a>
 <a href="rent-a-car.html" style="color: #F5A623; padding: 12px 14px; border-bottom: 2px solid #F5A623">Rent a Car</a>
 <a href="engenharia.html" style="color: #F3F1EC; padding: 12px 14px">Engenharia</a>
@@ -38,6 +40,8 @@ input,select{font:inherit}
 <a href="#reservar" style="background: #C93A17; color: #FFFFFF; padding: 12px 18px; border-radius: 6px; font-weight: 600">Reservar viatura</a>
 <button type="button" class="rt-lang" aria-label="Mudar idioma / Change language" title="Mudar idioma / Change language"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><ellipse cx="12" cy="12" rx="4.2" ry="9.5"></ellipse><path d="M12 2.5v19"></path><path d="M2.5 12h19"></path><path d="M4.2 7h15.6"></path><path d="M4.2 17h15.6"></path></svg><span data-l="pt">PT</span><span class="rt-lang-sep" aria-hidden="true">|</span><span data-l="en">ENG</span></button>
 </nav>
+<div class="m-bar"><button type="button" class="rt-lang" aria-label="Mudar idioma / Change language" title="Mudar idioma / Change language"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><ellipse cx="12" cy="12" rx="4.2" ry="9.5"></ellipse><path d="M12 2.5v19"></path><path d="M2.5 12h19"></path><path d="M4.2 7h15.6"></path><path d="M4.2 17h15.6"></path></svg><span data-l="pt">PT</span><span class="rt-lang-sep" aria-hidden="true">|</span><span data-l="en">ENG</span></button><button type="button" class="m-burger" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="ic-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="ic-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+
 </header>
 
 <section style="position: relative; background: #0E0F13; color: #FFFFFF; overflow: hidden">
@@ -326,7 +330,7 @@ input,select{font:inherit}
 <p style="margin: 0 0 10px; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #B5371A; font-weight: 700">Actividades realizadas</p>
 <h2 style="margin: 0 0 12px; font-family: Archivo, sans-serif; font-size: 40px; font-weight: 800">Nossa Experiência</h2>
 <p style="margin: 0 0 32px; font-size: 17px; line-height: 1.6; color: #3F4350; max-width: 720px">Transferes, missões de campo, apoio a eventos e transporte de grupos realizados pela R&amp;T para os nossos clientes.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px">
+<div class="m-scroll" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px">
 <article style="background: #FFFFFF; border: 1px solid #E6E0D6; border-radius: 12px; overflow: hidden">
 <div style="aspect-ratio: 4 / 3; background: #EFEAE2; border-bottom: 2px dashed #CFC8BC; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #6B6F7B; font-size: 14px; font-weight: 600"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-8 8"></path></svg>Fotografia da actividade</div>
 <div style="padding: 18px 20px 20px"><h3 style="margin: 0 0 6px; font-family: Archivo, sans-serif; font-size: 19px">[Título da actividade]</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3F4350">[Descrição: cliente, local, data e viaturas utilizadas]</p></div>

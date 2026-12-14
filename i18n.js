@@ -219,6 +219,7 @@
     'Fotografia seguinte': 'Next photo',
     'Tem uma obra para acompanhar?': 'Have a project that needs supervision?',
     'Dimas da Cruz Zunguza, Administrador — +258 86 632 7026. Sede: Av. 24 de Julho, n.º 164, R/C, Bairro Central, Maputo.': 'Dimas da Cruz Zunguza, Administrator — +258 86 632 7026. Registered office: Av. 24 de Julho, no. 164, ground floor, Bairro Central, Maputo.',
+    'Menu principal': 'Main menu',
     'Mudar idioma / Change language': 'Change language / Mudar idioma'
   };
   var PREFIX = 'Ampliar: ', PREFIX_EN = 'Enlarge: ';
