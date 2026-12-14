@@ -21,6 +21,8 @@
     'Rigor técnico. Acompanhamento próximo. Informação clara.': 'Technical rigour. Close follow-up. Clear information.',
     'Dimas da Cruz Zunguza — Administrador': 'Dimas da Cruz Zunguza — Administrator',
     'Moradas': 'Addresses',
+    'Email geral': 'General email',
+    'Email do administrador:': 'Administrator email:',
     'Escritório: Rua Alberto Cassimo, Casa n.º 60, esq. Rua Willy Waddington, Bairro da Coop, Maputo': 'Office: Rua Alberto Cassimo, House no. 60, corner of Rua Willy Waddington, Bairro da Coop, Maputo',
     'Sede (alvará): Av. 24 de Julho, n.º 164, R/C, Bairro Central, Maputo': 'Registered office: Av. 24 de Julho, no. 164, ground floor, Bairro Central, Maputo',
 
